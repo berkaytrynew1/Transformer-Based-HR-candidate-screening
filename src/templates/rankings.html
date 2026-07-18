@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Rankings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f7f7f7;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2d6cdf;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f0f4ff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Candidate Rankings</h1>
+        <p><a href="/">← Back to Evaluation Page</a></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Candidate ID</th>
+                    <th>Age</th>
+                    <th>Experience</th>
+                    <th>Skills</th>
+                    <th>Location</th>
+                    <th>Similarity</th>
+                    <th>Final Score</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidate in candidates %}
+                <tr>
+                    <td>{{ candidate.candidate_id }}</td>
+                    <td>{{ candidate.age }}</td>
+                    <td>{{ candidate.experience }}</td>
+                    <td>{{ candidate.skills }}</td>
+                    <td>{{ candidate.location }}</td>
+                    <td>{{ candidate.similarity_score }}</td>
+                    <td>{{ candidate.final_score }}</td>
+                    <td>{{ candidate.category }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

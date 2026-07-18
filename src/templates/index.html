@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Screening System</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+            
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f7f7f7;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 12px;
+            font-size: 15px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #2d6cdf;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #1f57b7;
+        }
+
+        .section {
+            margin-top: 28px;
+            padding: 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        ul {
+            margin-top: 8px;
+        }
+
+        .category {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .score {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .small-note {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background: #eee;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Candidate Screening System</h1>
+        <p class="small-note">
+            Paste a candidate profile text below and evaluate it with extraction, semantic similarity, and scoring.
+        </p>
+
+        <form method="POST">
+            <textarea name="profile_text" placeholder="Enter candidate profile text here...">{{ input_text }}</textarea>
+            <br>
+            <button type="submit">Evaluate Candidate</button>
+        </form>
+        
+        <p><a href="/rankings">View Rankings</a></p>
+
+        {% if save_message %}
+        <div class="section">
+            <h2>Database Status</h2>
+            <p>{{ save_message }}</p>
+        </div>
+        {% endif %}
+
+        {% if result %}
+        <div class="section">
+            <h2>Extracted Profile</h2>
+            <p><span class="label">Age:</span> {{ result.extracted.age_extracted }}</p>
+            <p><span class="label">Experience:</span> {{ result.extracted.experience_extracted }}</p>
+            <p><span class="label">Skills:</span> {{ result.extracted.skills_extracted | join(', ') }}</p>
+            <p><span class="label">Location:</span> {{ result.extracted.location_extracted }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Similarity Result</h2>
+            <p><span class="label">Similarity Score:</span> {{ result.similarity_score }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Score Breakdown</h2>
+            <p><span class="label">Age Score:</span> {{ result.scoring_result.age_score }}</p>
+            <p><span class="label">Experience Score:</span> {{ result.scoring_result.experience_score }}</p>
+            <p><span class="label">Skills Score:</span> {{ result.scoring_result.skills_score }}</p>
+            <p><span class="label">Location Score:</span> {{ result.scoring_result.location_score }}</p>
+            <p><span class="label">Rule-Based Score:</span> {{ result.scoring_result.rule_based_score }}</p>
+            <p><span class="label">Similarity Bonus:</span> {{ result.scoring_result.similarity_bonus }}</p>
+            <p class="score"><span class="label">Final Score:</span> {{ result.scoring_result.final_score }}</p>
+            <p class="category"><span class="label">Category:</span> {{ result.scoring_result.category }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
