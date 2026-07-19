@@ -39,3 +39,7 @@ The system uses Hugging Face Sentence Transformers together with rule-based scor
 │   └── similarity_engine.py
 ├── requirements.txt
 └── README.md
+
+## Pull Request Practice
+
+This line was added on a separate branch to demonstrate the pull request workflow.
